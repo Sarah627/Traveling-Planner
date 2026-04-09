@@ -1,0 +1,27 @@
+<div class="page-container">
+  <h2 class="page-title">My Wishlist</h2>
+  <button (click)="goBack()">Back to Dashboard</button>
+
+  <div *ngIf="wishlist.length === 0" class="empty-state">
+    Your wishlist is empty.
+  </div>
+
+  <div class="card-grid" *ngIf="wishlist.length > 0">
+    <div *ngFor="let item of wishlist" class="destination-card">
+      <img [src]="item.destination.flagURL" alt="flag">
+
+      <div class="card-body">
+        <h4 class="destination-title">{{ item.destination.countryName }}</h4>
+        <p class="destination-info"><strong>Capital:</strong> {{ item.destination.capital }}</p>
+        <p class="destination-info"><strong>Region:</strong> {{ item.destination.region }}</p>
+        <p class="destination-info"><strong>Currency:</strong> {{ item.destination.currency }}</p>
+
+        <div class="actions-row">
+          <button class="btn btn-danger" type="button" (click)="removeFromWishlist(item.destination.id)">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

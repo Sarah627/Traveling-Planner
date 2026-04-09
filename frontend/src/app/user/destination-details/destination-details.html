@@ -1,0 +1,21 @@
+<div class="page-container" *ngIf="destination; else noData">
+  <a routerLink="/user" class="btn btn-outline-secondary mb-3">Back</a>
+
+  <div class="destination-card">
+    <img [src]="destination.flagURL" alt="flag">
+
+    <div class="card-body">
+      <h2 class="destination-title">{{ destination.countryName }}</h2>
+      <p class="destination-info"><strong>Capital:</strong> {{ destination.capital }}</p>
+      <p class="destination-info"><strong>Region:</strong> {{ destination.region }}</p>
+      <p class="destination-info"><strong>Population:</strong> {{ destination.population }}</p>
+      <p class="destination-info"><strong>Currency:</strong> {{ destination.currency }}</p>
+    </div>
+  </div>
+</div>
+
+<ng-template #noData>
+  <div class="page-container">
+    <p>No destination data found.</p>
+  </div>
+</ng-template>

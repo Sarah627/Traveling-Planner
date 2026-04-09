@@ -1,0 +1,40 @@
+<div class="page-container">
+  <h2 class="page-title">User Dashboard</h2>
+
+  <form class="search-box" (ngSubmit)="search()">
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="keyword"
+      name="keyword"
+      placeholder="Search destinations">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  <div *ngIf="destinations.length === 0" class="empty-state">
+    No destinations found.
+  </div>
+
+  <div class="card-grid">
+    <div *ngFor="let destination of destinations" class="destination-card">
+      <img [src]="destination.flagURL" alt="flag">
+
+      <div class="card-body">
+        <h4 class="destination-title">{{ destination.countryName }}</h4>
+        <p class="destination-info"><strong>Capital:</strong> {{ destination.capital }}</p>
+        <p class="destination-info"><strong>Region:</strong> {{ destination.region }}</p>
+        <p class="destination-info"><strong>Population:</strong> {{ destination.population }}</p>
+        <p class="destination-info"><strong>Currency:</strong> {{ destination.currency }}</p>
+
+        <div class="actions-row">
+          <a [routerLink]="['/user/destination', destination.id]" class="btn btn-outline-primary">
+            View Details
+          </a>
+          <button type="button" class="btn btn-success" (click)="addToWishlist(destination.id)">
+            Want to Visit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

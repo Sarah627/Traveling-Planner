@@ -1,0 +1,39 @@
+<div class="page-container">
+  <h2 class="page-title">Admin Dashboard</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      class="form-control"
+      [(ngModel)]="countryName"
+      placeholder="Search destination suggestions">
+    <button class="btn btn-primary" type="button" (click)="searchSuggestions()">Search</button>
+  </div>
+
+  <p class="text-success" *ngIf="addedMessage">{{ addedMessage }}</p>
+  <p class="text-danger" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <div *ngIf="suggestions.length === 0" class="empty-state">
+    No suggestions yet.
+  </div>
+
+  <div class="card-grid">
+    <div *ngFor="let suggestion of suggestions" class="destination-card">
+      <img [src]="suggestion.flagURL" alt="flag">
+
+      <div class="card-body">
+        <h4 class="destination-title">{{ suggestion.name }}</h4>
+        <p class="destination-info"><strong>Capital:</strong> {{ suggestion.capital }}</p>
+        <p class="destination-info"><strong>Region:</strong> {{ suggestion.region }}</p>
+        <p class="destination-info"><strong>Population:</strong> {{ suggestion.population }}</p>
+        <p class="destination-info"><strong>Currency:</strong> {{ suggestion.currency }}</p>
+
+        <div class="actions-row">
+          <button class="btn btn-success" type="button" (click)="addDestination(suggestion)">
+            Add Destination
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
